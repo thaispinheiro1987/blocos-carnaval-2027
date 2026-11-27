@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocos Carnaval 2027</title>
+<meta name="description" content="Programação dos blocos de rua do Carnaval 2027 em São Paulo: filtre por dia, bairro, horário e estilo, e monte sua própria programação.">
+<meta property="og:title" content="Carnaval de rua 2027: programação dos blocos de SP">
+<meta property="og:description" content="780 desfiles de blocos, de 29/01 a 14/02. Filtre por dia, bairro, horário e estilo e monte sua programação.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a30850">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, festive but a working schedule first
+   IDEA   the printed festival programme: day tickets, a lineup with big hanging times
+   PICTURE magenta poster band with stamped serpentinas and confetti, then the day tickets
+   COLOUR white ground, carnival magenta leads, cobalt supports, yellow marks saved
+   TYPE   Anton for poster lettering + Archivo for text
+   LAYOUT band with title, day-ticket strip, filters panel, lineup list; phone stacks all */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13060e);--ink:light-dark(#1b0912,#fbeef5);--mut:light-dark(#6b4a5a,#c9a9b9);--mag:light-dark(#d10d68,#ff4b98);--magd:light-dark(#a30850,#c0105f);--blue:light-dark(#1d3fd4,#8ea0ff);--yel:#ffcc14;--soft:light-dark(#fdf0f6,#220e19);--line:light-dark(#efd6e2,#3a1a2b);--card:light-dark(#ffffff,#1a0913)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.hero{background:var(--magd);color:#fff;position:relative;overflow:hidden}
+.hero svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end;padding-block:clamp(28px,4vw,52px) 24px}
+h1{font:400 clamp(44px,7vw,84px)/.95 Anton,Impact,sans-serif;margin:0;letter-spacing:-.01em;text-wrap:balance;text-transform:uppercase}
+.lede{margin:12px 0 0;max-width:34em;font-size:17px;color:#ffe7f2}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.22);padding:5px;border-radius:999px}
+.tabs button{border:0;background:none;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:#fff;color:var(--magd)}
+.tabs .n{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--yel);color:#1b0912;font-size:13px;text-align:center}
+.days{background:var(--magd);padding-bottom:22px;position:relative}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(4vw,16px) 8px;scrollbar-width:thin;max-width:1240px;margin:0 auto}
+.grp{display:flex;flex-direction:column;gap:6px;flex:none}
+.grp b{font-size:13px;color:#ffd6e8;font-weight:700;padding-left:4px}
+.grp div{display:flex;gap:8px}
+.tk{scroll-snap-align:start;flex:none;width:86px;border:0;border-radius:10px;background:#fff;color:#1b0912;padding:10px 6px 8px;cursor:pointer;text-align:center;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tk::before,.tk::after{content:"";position:absolute;top:58%;width:12px;height:12px;border-radius:50%;background:var(--magd)}
+.tk::before{left:-6px}.tk::after{right:-6px}
+.tk .wd{font-size:13px;font-weight:700;color:var(--magd)}
+.tk .d{display:block;font:400 34px/1 Anton,Impact,sans-serif}
+.tk .m{font-size:13px}
+.tk .c{display:block;border-top:2px dashed #e7c3d4;margin-top:6px;padding-top:4px;font-size:13px;color:#6b4a5a;white-space:nowrap}
+.tk[aria-pressed=true]{background:var(--yel);transform:translateY(-3px)}
+.tk[aria-pressed=true] .c{border-color:#1b0912;color:#1b0912}
+.tk.all .d{font-size:22px;padding-block:6px}
+.tk:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding-block:24px 56px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:32px;align-items:start}
+.panel{position:sticky;top:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h2{margin:0;font:400 26px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.fl{display:grid;gap:7px}
+.fl>span{font-size:14px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px;white-space:nowrap}
+.chip small{color:var(--mut);margin-left:3px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.chip[aria-pressed=true] small{color:#ffe0ee}
+.chip:disabled{opacity:.4;cursor:default}
+input[type=search],select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.note{font-size:13px;color:var(--mut);margin:0}
+.reset{justify-self:start;border:0;background:none;color:var(--blue);font-weight:700;padding:6px 0;cursor:pointer;text-decoration:underline}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:8px}
+.head h2{margin:0;font:400 clamp(30px,4vw,44px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.head p{margin:0;color:var(--mut)}
+.slot{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 16px;margin-top:14px}
+.slot>h3{margin:0;padding-top:8px;font:400 28px/1 Anton,Impact,sans-serif;color:var(--mag);white-space:nowrap}
+.slot>h3 small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--mut);margin-top:2px}
+.slot.date>h3{font-size:24px}
+.cards{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"nm hr rb sv";align-items:center;gap:2px 14px;padding:6px 6px 6px 14px;border-top:1px solid var(--line)}
+.bk:first-child{border-top:0}
+.bk.on{background:light-dark(#fff7d1,#2a1f08);box-shadow:inset 4px 0 0 var(--yel)}
+.nm{grid-area:nm}
+.bk h4{margin:0;font-size:16px;line-height:1.25;font-weight:800}
+.where{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.where b{color:var(--ink);font-weight:700}
+.hr{grid-area:hr;display:flex;gap:12px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hr em{font-style:normal;color:var(--mut)}
+.tag{font-size:13px;line-height:1.5;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.tag.x{display:none}
+.rb{grid-area:rb;border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;min-height:40px;padding:0 4px;white-space:nowrap}
+.rb::after{content:" ▾"}.bk.open .rb::after{content:" ▴"}
+.rtx{grid-column:1/-1;display:none;margin:2px 0 6px;font-size:14px;color:var(--ink)}
+.bk.open .rtx{display:block}
+.save{grid-area:sv;display:inline-grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);background:none;color:var(--mag);border-radius:50%;cursor:pointer}
+.save svg{width:20px;height:20px}
+.save[aria-pressed=false] svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b0912}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mut);margin-top:20px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.more{display:block;margin:20px auto 0;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;min-height:44px}
+.mine{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.sum{position:sticky;top:12px;background:var(--blue);color:#fff;border-radius:14px;padding:20px;display:grid;gap:14px}
+.sum .big{font:400 64px/1 Anton,Impact,sans-serif}
+.sum p{margin:0}
+.sum .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sum .row div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px}
+.sum .row b{display:block;font:400 28px/1 Anton,Impact,sans-serif}
+.act{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;background:#fff;color:#14213d;text-align:center}
+.act.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.act.warn{background:var(--yel);color:#1b0912}
+.msg{font-size:14px;min-height:1.4em;margin:0;color:#e4e9ff}
+.clash{grid-column:1/-1;font-size:13px;font-weight:700;color:light-dark(#8a2b00,#ffb38a);background:light-dark(#fff0e0,#3a1a08);border-radius:8px;padding:3px 9px;margin:2px 0 4px;width:max-content;max-width:100%}
+.dayh{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:28px 0 10px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.dayh small{font:500 14px Archivo,sans-serif;color:var(--mut);text-transform:none}
+.tl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tl .bk{grid-template-columns:56px minmax(0,1fr) auto auto auto;grid-template-areas:"tm nm hr rb sv"}
+.tl .tm{grid-area:tm;font:400 22px/1 Anton,Impact,sans-serif;color:var(--mag);white-space:nowrap}
+.tl .tm small{display:block;font:500 13px Archivo,sans-serif;color:var(--mut);margin-top:3px}
+.tl .clash,.tl .rtx{grid-column:2/-1}
+.qr{display:grid;gap:10px;background:#fff;color:#1b0912;border-radius:12px;padding:14px}
+.qr img{width:200px;max-width:100%;height:auto;image-rendering:pixelated;justify-self:center}
+.qr p{margin:0;font-size:14px;color:#1b0912}
+.qr input{width:100%;font-size:14px;padding:8px 10px;border:1.5px solid #e2c6d4;border-radius:8px;background:#fff;color:#1b0912}
+.qr .act{background:var(--magd);color:#fff}
+.imp{background:var(--yel);color:#1b0912;border-radius:14px;padding:16px 18px;margin:14px 0 4px;display:grid;gap:10px}
+.imp b{font-size:18px}
+.imp p{margin:0}
+.imp div{display:flex;flex-wrap:wrap;gap:8px}
+.imp button{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;background:#1b0912;color:#fff}
+.imp button.g{background:transparent;color:#1b0912;border:1.5px solid #1b0912}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mut);font-size:14px}
+footer p{margin:0 0 6px;max-width:70ch}
+[hidden]{display:none!important}
+.fbtn{display:none}
+@media(max-width:900px){.layout,.mine{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}.sum{position:static;order:-1}.panel.closed>:not(.ptop){display:none}.fbtn{display:inline-flex}}
+@media(min-width:901px){.ptop .fbtn{display:none}}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fbtn{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tabs{justify-self:start}.slot{grid-template-columns:minmax(0,1fr)}.slot>h3{font-size:26px}.slot>h3 small{display:inline;margin-left:8px}.bk{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"nm nm sv" "hr rb sv"}.tl .bk{grid-template-columns:48px minmax(0,1fr) auto auto;grid-template-areas:"tm nm nm sv" "tm hr rb sv"}.hr{gap:8px;font-size:13px}.rb{justify-self:end;min-height:32px}}
+@media(prefers-reduced-motion:no-preference){.tk{transition:transform .15s}.save[aria-pressed=true] svg{animation:pop .35s}@keyframes pop{50%{transform:scale(1.35) rotate(15deg)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="deco" aria-hidden="true" id="deco"></svg>
+<div class="wrap">
+<div>
+<h1>Carnaval de rua 2027</h1>
+<p class="lede" id="lede">Todos os desfiles de blocos da lista oficial de São Paulo, de 29 de janeiro a 14 de fevereiro. Escolha o dia, filtre por região, horário e estilo, e salve os seus favoritos.</p>
+</div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-prog" aria-selected="true">Programação</button>
+<button role="tab" id="t-mine" aria-selected="false">Minha programação<span class="n" id="cnt">0</span></button>
+</div>
+</div>
+</header>
+<nav class="days" id="daysnav" aria-label="Dias"><div class="strip" id="strip"></div></nav>
+
+<main class="wrap">
+<section id="v-prog" class="layout">
+<aside class="panel closed" id="panel">
+<div class="ptop"><h2>Filtros</h2><button class="fbtn" id="ftog" aria-expanded="false">Mostrar filtros</button></div>
+<label class="fl" for="q"><span>Buscar bloco ou rua</span><input type="search" id="q" placeholder="Ex.: Pça. Elis Regina, Bloco da Cambona"></label>
+<div class="fl"><span>Zona</span><div class="chips" id="f-zona"></div></div>
+<label class="fl" for="f-sub"><span>Bairro (subprefeitura)</span><select id="f-sub"></select></label>
+<div class="fl"><span>Horário de início do desfile</span><div class="chips" id="f-hora"></div></div>
+<div class="fl"><span>Estilo musical</span><div class="chips" id="f-est"></div><p class="note">Estilos deduzidos pelo nome do bloco: a lista oficial não informa o gênero musical. Blocos sem pista ficam em “Sem estilo informado”.</p></div>
+<button class="reset" id="reset">Limpar filtros</button>
+</aside>
+<div>
+<div class="head"><h2 id="dtitle">Programação</h2><p id="dcount"></p></div>
+<div id="list"><p class="note">Carregando os blocos…</p></div>
+</div>
+</section>
+
+<section id="v-mine" class="mine" hidden>
+<div>
+<div class="head"><h2>Minha programação</h2><p>Seus blocos salvos, dia a dia, com aviso de horários que se cruzam.</p></div>
+<div id="imp" class="imp" hidden></div>
+<div id="mlist"></div>
+</div>
+<aside class="sum">
+<div><span class="big" id="s-n">0</span><p>blocos salvos</p></div>
+<div class="row"><div><b id="s-d">0</b>dias de folia</div><div><b id="s-c">0</b>com horário cruzado</div></div>
+<button class="act" id="b-png">Baixar imagem (PNG)</button>
+<button class="act" id="b-pdf">Baixar PDF</button>
+<button class="act ghost" id="b-ics" hidden>Baixar para a agenda (.ics)</button>
+<button class="act ghost" id="b-copy">Copiar lista</button>
+<button class="act ghost" id="b-clear">Limpar programação</button>
+<p class="msg" id="msg" role="status"></p>
+<p class="msg" id="sync"></p>
+</aside>
+</section>
+</main>
+<footer class="wrap">
+<p>Fonte: Lista de Blocos do Carnaval 2027 (versão de 26/11), com subprefeitura, data, trajeto e horários de concentração, início e término de cada desfile. A programação pode mudar: confira os canais oficiais da Prefeitura de São Paulo antes de sair.</p>
+<p>“Bairro” usa a subprefeitura informada na lista; o trajeto mostra as ruas exatas.</p>
+</footer>
+
+<script>
+{
+const ZONA={"Sé":"Centro","Pinheiros":"Oeste","Lapa":"Oeste","Butantã":"Oeste","Vila Mariana":"Sul","Ipiranga":"Sul","Santo Amaro":"Sul","M'Boi Mirim":"Sul","Capela do Socorro":"Sul","Jabaquara":"Sul","Cidade Ademar":"Sul","Campo Limpo":"Sul","Parelheiros":"Sul","Casa Verde":"Norte","Freguesia/Brasilândia":"Norte","Santana/Tucuruvi":"Norte","Pirituba/Jaraguá":"Norte","Perus":"Norte","Jaçanã/Tremembé":"Norte","Vila Maria/Vila Guilherme":"Norte","Penha":"Leste","Mooca":"Leste","S. Miguel Paulista":"Leste","São Mateus":"Leste","Itaquera":"Leste","Cidade Tiradentes":"Leste","Itaim Paulista":"Leste","Sapopemba":"Leste","Vila Prudente":"Leste","Ermelino Matarazzo":"Leste","Guaianases":"Leste"};
+const ZONAS=["Centro","Oeste","Sul","Norte","Leste"];
+const HORAS=[["manha","Manhã (até 11h59)",0,720],["tarde","Tarde (12h–16h59)",720,1020],["noite","Noite (17h em diante)",1020,1440]];
+const NONE="Sem estilo informado";
+const WD=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MES=["jan","fev","mar"];
+const PER={pre:"Pré-carnaval",car:"Carnaval",pos:"Pós-carnaval"};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mins=t=>{const p=t.split(":");return (+p[0])*60+(+p[1])};
+const dobj=s=>{const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])};
+const dlabel=s=>{const d=dobj(s);return WD[d.getDay()]+", "+d.getDate()+" de "+MES[d.getMonth()]};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+let pend=null;
+const enc=ids=>[...ids].sort((a,b)=>a-b).map(n=>n.toString(36)).join("-");
+let B=[],BY={},DAYS=[],fav=new Set(),dl=null,dbRef=null,writing=false,again=false,limit=150;
+const st={day:"2027-02-06",q:"",zona:"",sub:"",hora:"",est:new Set()};
+
+/* decoração: serpentinas e confetes */
+const deco=$("#deco");
+const drawDeco=()=>{const W=deco.clientWidth,H=deco.clientHeight;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;const cols=["#ffcc14","#ff7ab8","#5d7bff","#ffffff","#2fd1a0"];let out="";
+for(let i=0;i<5;i++){const x=W*(W<640?.55+i*.1:.62+i*.09),y=-10;let d="M"+x+" "+y;for(let k=1;k<7;k++){d+=" q "+(k%2?28:-28)+" "+(H/12)+" 0 "+(H/6)}out+='<path d="'+d+'" fill="none" stroke="'+cols[i%5]+'" stroke-width="6" stroke-linecap="round" opacity=".55" transform="rotate('+(i*7-10)+' '+x+' 0)"/>'}
+for(let i=0;i<70;i++){const x=W*((W<640?.5:.6)+r()*.42),y=r()*H,c=cols[Math.floor(r()*5)];out+=r()<.5?'<circle cx="'+x+'" cy="'+y+'" r="'+(2+r()*4)+'" fill="'+c+'" opacity=".8"/>':'<rect x="'+x+'" y="'+y+'" width="9" height="4" rx="1" fill="'+c+'" opacity=".8" transform="rotate('+Math.floor(r()*180)+' '+x+' '+y+')"/>'}
+deco.innerHTML=W<640?out.replace(/opacity="\.8"/g,'opacity=".35"'):out};
+const roDeco=new ResizeObserver(drawDeco);roDeco.observe(deco);
+
+/* favoritos: navegador + conta (quando disponível) */
+const LS="carnaval2027-favoritos";
+try{fav=new Set(JSON.parse(localStorage.getItem(LS)||"[]").map(Number))}catch(e){}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify([...fav]))}catch(e){}pushDb()};
+const pushDb=async()=>{if(!dbRef)return;if(writing){again=true;return}writing=true;try{await dbRef.set({ids:[...fav],at:Date.now()});$("#sync").textContent="Salvo na sua conta: aparece em qualquer dispositivo."}catch(e){$("#sync").textContent="Salvo só neste navegador."}writing=false;if(again){again=false;pushDb()}};
+const blobSave=({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return Promise.resolve()};
+(async()=>{try{if(!window.claude||!window.claude.use){dl={save:blobSave};$("#b-ics").hidden=false;$("#sync").textContent="Sua programação fica salva neste navegador.";return}const[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+const dn=await window.claude.use("downloads");if(dn)dl=dn;
+if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("agenda");const snap=await ref.get();dbRef=ref;
+if(snap.exists){const ids=(snap.data().ids||[]).map(Number);const before=fav.size;ids.forEach(i=>fav.add(i));if(fav.size!==ids.length)pushDb();if(fav.size!==before){try{localStorage.setItem(LS,JSON.stringify([...fav]))}catch(e){}refresh()}}else if(fav.size)pushDb();
+$("#sync").textContent="Salvo na sua conta: aparece em qualquer dispositivo."}catch(e){}})();
+
+const toggle=n=>{fav.has(n)?fav.delete(n):fav.add(n);persist();refresh()};
+
+/* render */
+const card=(b,opt={})=>{const on=fav.has(b.n);const tg=b.tags.map(t=>'<span class="tag'+(t===NONE?" x":"")+'">'+esc(t)+"</span>").join("");
+return '<article class="bk'+(on?" on":"")+'">'+(opt.tl?'<div class="tm">'+esc(b.conc)+"<small>conc.</small></div>":"")+
+'<div class="nm"><h4>'+esc(b.nome)+'</h4><div class="where"><span><b>'+esc(b.sub)+"</b>, "+esc(b.zona)+"</span>"+tg+"</div></div>"+
+'<div class="hr">'+(opt.tl?"":"<span><em>conc.</em> "+esc(b.conc)+"</span>")+"<span><em>desfile</em> "+esc(b.ini)+"–"+esc(b.fim)+"</span></div>"+
+'<button class="rb" aria-expanded="false">Trajeto</button>'+
+'<button class="save" data-n="'+b.n+'" aria-pressed="'+on+'" aria-label="'+(on?"Remover ":"Salvar ")+esc(b.nome)+'" title="'+(on?"Remover da minha programação":"Salvar na minha programação")+'">'+STAR+"</button>"+
+(opt.clash?'<div class="clash">Horário cruza com: '+esc(opt.clash)+"</div>":"")+
+'<p class="rtx">'+esc(b.traj)+"</p></article>"};
+
+const inDay=()=>st.day==="all"?B:(BY[st.day]||[]);
+const match=(b,skip)=>{if(skip!=="q"&&st.q){const q=norm(st.q);if(!norm(b.nome+" "+b.traj+" "+b.sub).includes(q))return false}
+if(skip!=="zona"&&st.zona&&b.zona!==st.zona)return false;if(skip!=="sub"&&st.sub&&b.sub!==st.sub)return false;
+if(skip!=="hora"&&st.hora){const h=HORAS.find(x=>x[0]===st.hora),m=mins(b.ini);if(m<h[2]||m>=h[3])return false}
+if(skip!=="est"&&st.est.size&&!b.tags.some(t=>st.est.has(t)))return false;return true};
+
+const chips=(el,items,cur,key)=>{el.innerHTML=items.map(([v,l,c])=>'<button class="chip" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="'+cur(v)+'"'+(c===0&&!cur(v)?" disabled":"")+">"+esc(l)+(c!=null?"<small>"+c+"</small>":"")+"</button>").join("")};
+
+const renderFilters=()=>{const day=inDay();
+const zc=z=>day.filter(b=>b.zona===z&&match(b,"zona")).length;
+chips($("#f-zona"),[["","Todas",null],...ZONAS.map(z=>[z,z,zc(z)])],v=>st.zona===v,"zona");
+const subs=[...new Set(day.filter(b=>!st.zona||b.zona===st.zona).map(b=>b.sub))].sort((a,b)=>a.localeCompare(b,"pt"));
+if(st.sub&&!subs.includes(st.sub))st.sub="";
+$("#f-sub").innerHTML='<option value="">Todos os bairros</option>'+subs.map(s=>'<option value="'+esc(s)+'"'+(s===st.sub?" selected":"")+">"+esc(s)+" ("+day.filter(b=>b.sub===s&&match(b,"sub")).length+")</option>").join("");
+chips($("#f-hora"),[["","Qualquer hora",null],...HORAS.map(h=>[h[0],h[1],day.filter(b=>{const m=mins(b.ini);return m>=h[2]&&m<h[3]&&match(b,"hora")}).length])],v=>st.hora===v,"hora");
+const ec={};day.filter(b=>match(b,"est")).forEach(b=>b.tags.forEach(t=>ec[t]=(ec[t]||0)+1));
+const ests=Object.keys(ec).filter(t=>t!==NONE).sort((a,b)=>ec[b]-ec[a]);if(ec[NONE])ests.push(NONE);
+[...st.est].forEach(t=>{if(!ests.includes(t))ests.push(t)});
+chips($("#f-est"),ests.map(t=>[t,t,ec[t]||0]),v=>st.est.has(v),"est")};
+
+const renderList=()=>{const rows=inDay().filter(b=>match(b)).sort((a,b)=>a.data.localeCompare(b.data)||mins(a.ini)-mins(b.ini)||a.nome.localeCompare(b.nome,"pt"));
+$("#dtitle").textContent=st.day==="all"?"Todos os dias":dlabel(st.day);
+const per=st.day==="all"?"":" · "+PER[(BY[st.day]||[{}])[0].per||"car"];
+$("#dcount").textContent=rows.length+(rows.length===1?" bloco":" blocos")+per;
+if(!rows.length){$("#list").innerHTML='<div class="empty"><b>Nenhum bloco com esses filtros</b>Tente outra zona, outro horário ou limpe os filtros.</div>';return}
+const shown=rows.slice(0,limit),groups=[];shown.forEach(b=>{const k=st.day==="all"?b.data:b.ini;let g=groups[groups.length-1];if(!g||g.k!==k){g={k,items:[]};groups.push(g)}g.items.push(b)});
+$("#list").innerHTML=groups.map(g=>{const h=st.day==="all"?(()=>{const d=dobj(g.k);return d.getDate()+" "+MES[d.getMonth()]+"<small>"+WD[d.getDay()]+"</small>"})():esc(g.k)+"<small>saída</small>";
+return '<section class="slot'+(st.day==="all"?" date":"")+'"><h3>'+h+'</h3><div class="cards">'+g.items.map(b=>card(b,{date:false})).join("")+"</div></section>"}).join("")+
+(rows.length>limit?'<button class="more" id="more">Mostrar mais '+Math.min(150,rows.length-limit)+" de "+(rows.length-limit)+" restantes</button>":"")};
+
+const renderStrip=()=>{const by={pre:[],car:[],pos:[]};DAYS.forEach(d=>by[BY[d][0].per].push(d));
+const tk=d=>{const o=dobj(d);return '<button class="tk" data-day="'+d+'" aria-pressed="'+(st.day===d)+'"><span class="wd">'+WD[o.getDay()].slice(0,3)+'</span><span class="d">'+o.getDate()+'</span><span class="m">'+MES[o.getMonth()]+'</span><span class="c">'+BY[d].length+(BY[d].length===1?" bloco":" blocos")+"</span></button>"};
+$("#strip").innerHTML='<div class="grp"><b>Busca geral</b><div><button class="tk all" data-day="all" aria-pressed="'+(st.day==="all")+'"><span class="wd">Todos</span><span class="d">'+B.length+'</span><span class="c">desfiles</span></button></div></div>'+
+["pre","car","pos"].filter(p=>by[p].length).map(p=>'<div class="grp"><b>'+PER[p]+"</b><div>"+by[p].map(tk).join("")+"</div></div>").join("");
+const a=$('.tk[aria-pressed="true"]');if(a)a.scrollIntoView({inline:"nearest",block:"nearest"})};
+
+const overlaps=list=>{const m={};list.forEach(a=>list.forEach(b=>{if(a!==b&&a.data===b.data&&mins(a.ini)<mins(b.fim)&&mins(b.ini)<mins(a.fim))(m[a.n]=m[a.n]||[]).push(b.nome)}));return m};
+const mineList=()=>B.filter(b=>fav.has(b.n)).sort((a,b)=>a.data.localeCompare(b.data)||mins(a.conc)-mins(b.conc));
+const renderMine=()=>{const imp=$("#imp");
+if(pend&&pend.length){const ja=pend.filter(n=>fav.has(n)).length;imp.hidden=false;
+imp.innerHTML='<b>Programação recebida por link: '+pend.length+(pend.length===1?" bloco":" blocos")+'</b><p>'+(ja?ja+" já "+(ja===1?"está":"estão")+" na programação deste aparelho. ":"")+'Confira abaixo e escolha o que fazer.</p><div><button id="imp-add">Adicionar à minha programação</button>'+(fav.size?'<button class="g" id="imp-rep">Substituir a deste aparelho</button>':"")+'<button class="g" id="imp-no">Agora não</button></div>'}else imp.hidden=true;
+const L=pend&&pend.length?B.filter(b=>pend.includes(b.n)).sort((a,b)=>a.data.localeCompare(b.data)||mins(a.conc)-mins(b.conc)):mineList(),cl=overlaps(L);const days=[...new Set(L.map(b=>b.data))];
+$("#s-n").textContent=L.length;$("#s-d").textContent=days.length;$("#s-c").textContent=Object.keys(cl).length;
+if(!L.length){$("#mlist").innerHTML='<div class="empty"><b>Sua programação está vazia</b>Toque em “Salvar” nos blocos da programação para montar o seu roteiro.<br><button class="more" id="goprog">Ver a programação</button></div>';return}
+$("#mlist").innerHTML=days.map(d=>{const its=L.filter(b=>b.data===d);return '<h3 class="dayh">'+esc(dlabel(d))+"<small>"+its.length+(its.length===1?" bloco":" blocos")+" · "+PER[its[0].per]+'</small></h3><div class="tl">'+its.map(b=>card(b,{tl:true,clash:cl[b.n]?cl[b.n].join(", "):""})).join("")+"</div>"}).join("")};
+
+/* imagem e PDF da programação */
+const CW=1080,PAD=64,FD="Anton, Impact, sans-serif",FT="Archivo, system-ui, sans-serif";
+const wrapTxt=(c,t,w)=>{const ws=t.split(" ");const out=[];let ln="";ws.forEach(x=>{const tr=ln?ln+" "+x:x;if(c.measureText(tr).width>w&&ln){out.push(ln);ln=x}else ln=tr});if(ln)out.push(ln);return out};
+const buildBlocks=(c,L)=>{const cl=overlaps(L),bl=[];[...new Set(L.map(b=>b.data))].forEach(d=>{const its=L.filter(b=>b.data===d);bl.push({t:"day",h:104,d,n:its.length});
+its.forEach(b=>{c.font="800 34px "+FT;const nm=wrapTxt(c,b.nome,CW-PAD*2-200);c.font="500 24px "+FT;const ml=wrapTxt(c,b.sub+", zona "+b.zona+"   desfile "+b.ini+"–"+b.fim,CW-PAD*2-200);
+c.font="700 22px "+FT;const cx=cl[b.n]?wrapTxt(c,"Cruza com: "+cl[b.n].join(", "),CW-PAD*2-200):[];bl.push({t:"row",b,nm,ml,cx,h:34+nm.length*42+ml.length*32+cx.length*32+22})})});return bl};
+const drawHeader=(c,H)=>{c.fillStyle="#a30850";c.fillRect(0,0,CW,H);let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;const cols=["#ffcc14","#ff7ab8","#5d7bff","#ffffff","#2fd1a0"];
+for(let i=0;i<60;i++){c.fillStyle=cols[Math.floor(r()*5)];c.globalAlpha=.75;c.save();c.translate(CW*(.62+r()*.38),r()*H);c.rotate(r()*3);c.fillRect(-7,-3,14,6);c.restore()}c.globalAlpha=1;
+c.fillStyle="#fff";c.font="64px "+FD;c.fillText("MINHA PROGRAMAÇÃO",PAD,PAD+60);c.font="500 28px "+FT;c.fillStyle="#ffe0ee";c.fillText("Carnaval de rua de São Paulo 2027",PAD,PAD+108)};
+const drawBlock=(c,k,y)=>{if(k.t==="day"){const o=dobj(k.d);c.fillStyle="#1b0912";c.fillRect(PAD,y+28,CW-PAD*2,3);c.font="44px "+FD;const tx=(WD[o.getDay()]+", "+o.getDate()+" de "+MES[o.getMonth()]).toUpperCase();c.fillText(tx,PAD,y+86);
+c.font="500 24px "+FT;c.fillStyle="#6b4a5a";c.textAlign="right";c.fillText(k.n+(k.n===1?" bloco":" blocos"),CW-PAD,y+86);c.textAlign="left";return}
+const b=k.b;let yy=y+18;c.fillStyle="#d10d68";c.font="46px "+FD;c.fillText(b.conc,PAD,yy+44);c.font="500 20px "+FT;c.fillStyle="#6b4a5a";c.fillText("concentração",PAD,yy+72);
+const x=PAD+200;c.fillStyle="#1b0912";c.font="800 34px "+FT;k.nm.forEach(l=>{yy+=42;c.fillText(l,x,yy)});c.font="500 24px "+FT;c.fillStyle="#5a3d4c";k.ml.forEach(l=>{yy+=32;c.fillText(l,x,yy)});
+c.font="700 22px "+FT;c.fillStyle="#9a3300";k.cx.forEach(l=>{yy+=32;c.fillText(l,x,yy)});c.fillStyle="#efd6e2";c.fillRect(x,y+k.h-2,CW-PAD-x,2)};
+const drawFoot=(c,y)=>{c.font="500 20px "+FT;c.fillStyle="#6b4a5a";c.fillText("Horários da lista oficial (26/11). Confira mudanças nos canais da Prefeitura de SP.",PAD,y)};
+const fontsReady=()=>Promise.all(["64px Anton","800 34px Archivo","500 24px Archivo","700 22px Archivo"].map(f=>document.fonts.load(f))).catch(()=>{});
+const saveFile=(filename,blob)=>(dl||{save:blobSave}).save({filename,data:blob});
+const makePng=async()=>{const L=mineList();await fontsReady();const t=document.createElement("canvas").getContext("2d");const bl=buildBlocks(t,L);
+const HH=230,H=HH+bl.reduce((a,k)=>a+k.h,0)+110,s2=Math.max(.5,Math.min(2,Math.sqrt(15000000/(CW*H)),15000/H));
+const cv=document.createElement("canvas");cv.width=Math.round(CW*s2);cv.height=Math.round(H*s2);const c=cv.getContext("2d");c.scale(s2,s2);c.fillStyle="#fff";c.fillRect(0,0,CW,H);
+drawHeader(c,HH);let y=HH;bl.forEach(k=>{drawBlock(c,k,y);y+=k.h});drawFoot(c,H-50);return new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(new Error("png")),"image/png"))};
+const jpegPdf=(imgs,W,H)=>{const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+const n=imgs.length,obj=(id,body)=>{offs[id]=len;push(id+" 0 obj\n");body();push("\nendobj\n")};push("%PDF-1.4\n%\xE2\xE3\n");
+obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));obj(2,()=>push("<< /Type /Pages /Count "+n+" /Kids ["+imgs.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>"));
+imgs.forEach((im,i)=>{const p=3+i*3,ct="q "+W+" 0 0 "+H+" 0 0 cm /Im0 Do Q";
+obj(p,()=>push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 "+(p+2)+" 0 R >> >> /Contents "+(p+1)+" 0 R >>"));
+obj(p+1,()=>push("<< /Length "+ct.length+" >>\nstream\n"+ct+"\nendstream"));
+obj(p+2,()=>{push("<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.bytes.length+" >>\nstream\n");push(im.bytes);push("\nendstream")})});
+const total=3+n*3,xref=len;let x="xref\n0 "+total+"\n0000000000 65535 f \n";for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+push(x+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");return new Blob(parts,{type:"application/pdf"})};
+const makePdf=async()=>{const L=mineList();await fontsReady();const t=document.createElement("canvas").getContext("2d");const bl=buildBlocks(t,L);
+const PH=Math.round(CW*297/210),HH=230,BOT=90,pages=[];let cur=[],y=HH;
+bl.forEach((k,i)=>{const nx=bl[i+1];const need=k.t==="day"&&nx?k.h+nx.h:k.h;if(y+need>PH-BOT&&cur.length){pages.push(cur);cur=[];y=PAD}cur.push([k,y]);y+=k.h});if(cur.length)pages.push(cur);
+const imgs=[];
+for(let i=0;i<pages.length;i++){const pg=pages[i];const cv=document.createElement("canvas");cv.width=CW*2;cv.height=PH*2;const c=cv.getContext("2d");c.scale(2,2);c.fillStyle="#fff";c.fillRect(0,0,CW,PH);
+if(i===0)drawHeader(c,HH);pg.forEach(([k,yy])=>drawBlock(c,k,yy));drawFoot(c,PH-48);c.textAlign="right";c.fillText((i+1)+"/"+pages.length,CW-PAD,PH-48);c.textAlign="left";
+const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",.9));imgs.push({w:cv.width,h:cv.height,bytes:new Uint8Array(await jb.arrayBuffer())})}
+return jpegPdf(imgs,595.28,841.89)};
+
+const refresh=()=>{$("#cnt").textContent=fav.size;if(!$("#v-prog").hidden){renderFilters();renderList()}else renderMine()};
+
+/* views e hash */
+const show=()=>{const h=location.hash.slice(1);const im=h.match(/^salvos-([0-9a-z-]+)$/);
+const valid=new Set(B.map(b=>b.n));pend=im?[...new Set(im[1].split("-").map(x=>parseInt(x,36)))].filter(n=>valid.has(n)):null;
+const mine=h==="minha"||!!im;
+$("#v-prog").hidden=mine;$("#v-mine").hidden=!mine;$("#daysnav").hidden=mine;
+$("#t-prog").setAttribute("aria-selected",!mine);$("#t-mine").setAttribute("aria-selected",mine);
+const m=h.match(/^dia-(\d{4}-\d\d-\d\d)$/);if(m&&BY[m[1]])st.day=m[1];else if(h==="todos")st.day="all";
+renderStrip();refresh()};
+const go=h=>{if(location.hash.slice(1)===h)show();else location.hash=h};
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.classList.contains("save")){toggle(+t.dataset.n);return}
+if(t.dataset.day){limit=150;go(t.dataset.day==="all"?"todos":"dia-"+t.dataset.day);return}
+if(t.dataset.k){const k=t.dataset.k,v=t.dataset.v;limit=150;if(k==="est"){st.est.has(v)?st.est.delete(v):st.est.add(v)}else{st[k]=st[k]===v?"":v;if(k==="zona")st.sub=""}renderFilters();renderList();return}
+if(t.classList.contains("rb")){const k=t.closest(".bk"),o=k.classList.toggle("open");t.setAttribute("aria-expanded",o);return}
+if(t.id==="more"){limit+=150;renderList();return}
+if(t.id==="goprog"){go(st.day==="all"?"todos":"dia-"+st.day);return}
+if(t.id==="t-prog"){go(st.day==="all"?"todos":"dia-"+st.day);return}
+if(t.id==="t-mine"){go("minha");return}
+if(t.id==="reset"){st.q="";st.zona="";st.sub="";st.hora="";st.est.clear();$("#q").value="";limit=150;renderFilters();renderList();return}
+if(t.id==="ftog"){const p=$("#panel"),c=p.classList.toggle("closed");t.textContent=c?"Mostrar filtros":"Esconder filtros";t.setAttribute("aria-expanded",!c);return}
+if(t.id==="imp-add"||t.id==="imp-rep"){if(t.id==="imp-rep")fav.clear();pend.forEach(n=>fav.add(n));persist();pend=null;$("#msg").textContent="Programação salva neste aparelho.";go("minha");return}
+if(t.id==="imp-no"){pend=null;go("minha");return}
+if(t.id==="b-png"||t.id==="b-pdf"){if(!fav.size){$("#msg").textContent="Salve algum bloco primeiro.";return}const png=t.id==="b-png";$("#msg").textContent="Gerando o arquivo…";
+(png?makePng():makePdf()).then(blob=>saveFile(png?"minha-programacao-carnaval-2027.png":"minha-programacao-carnaval-2027.pdf",blob)).then(()=>$("#msg").textContent=png?"Imagem pronta.":"PDF pronto.",e=>$("#msg").textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível baixar o arquivo neste navegador.");return}
+if(t.id==="b-clear"){if(!fav.size)return;if(t.dataset.armed){fav.clear();persist();delete t.dataset.armed;t.textContent="Limpar programação";t.classList.remove("warn");$("#msg").textContent="Programação apagada.";refresh()}else{t.dataset.armed="1";t.textContent="Toque de novo para apagar tudo";t.classList.add("warn")}return}
+if(t.id==="b-copy"){const L=mineList();if(!L.length){$("#msg").textContent="Nada para copiar ainda.";return}
+let txt="Minha programação · Carnaval de rua SP 2027\n";[...new Set(L.map(b=>b.data))].forEach(d=>{txt+="\n"+dlabel(d)+"\n";L.filter(b=>b.data===d).forEach(b=>txt+="• "+b.conc+" concentração, desfile "+b.ini+"–"+b.fim+": "+b.nome+" ("+b.sub+")\n  Trajeto: "+b.traj+"\n")});
+navigator.clipboard.writeText(txt).then(()=>$("#msg").textContent="Lista copiada. Cole no WhatsApp ou nas notas.",()=>$("#msg").textContent="Não foi possível copiar neste navegador.");return}
+if(t.id==="b-ics"){const L=mineList();if(!L.length||!dl){$("#msg").textContent="Salve algum bloco primeiro.";return}
+const z=(d,t)=>{const p=d.split("-"),q=t.split(":");const u=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+q[0]+3,+q[1]));return u.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z"};
+const ex=s=>String(s).replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+const now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Carnaval de rua 2027//PT-BR","CALSCALE:GREGORIAN",...L.flatMap(b=>["BEGIN:VEVENT","UID:bloco-"+b.n+"@carnaval2027","DTSTAMP:"+now,"DTSTART:"+z(b.data,b.conc),"DTEND:"+z(b.data,b.fim),"SUMMARY:"+ex(b.nome),"LOCATION:"+ex(b.sub+", São Paulo"),"DESCRIPTION:"+ex("Concentração "+b.conc+". Desfile "+b.ini+"–"+b.fim+".\nTrajeto: "+b.traj),"END:VEVENT"]),"END:VCALENDAR"].join("\r\n");
+dl.save({filename:"minha-programacao-carnaval-2027.ics",data:ics}).then(()=>$("#msg").textContent="Arquivo pronto: abra para adicionar à sua agenda.",()=>$("#msg").textContent="Download cancelado.");return}
+});
+let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim();limit=150;renderFilters();renderList()},150)});
+$("#f-sub").addEventListener("change",e=>{st.sub=e.target.value;if(st.sub)st.zona=ZONA[st.sub]||st.zona;limit=150;renderFilters();renderList()});
+window.addEventListener("hashchange",()=>{show();window.scrollTo({top:0})});
+document.addEventListener("keydown",e=>{if(!e.target.classList||!e.target.classList.contains("tk"))return;const all=[...document.querySelectorAll(".tk")],i=all.indexOf(e.target);if(e.key==="ArrowRight"&&all[i+1]){all[i+1].focus();all[i+1].scrollIntoView({inline:"nearest",block:"nearest"})}if(e.key==="ArrowLeft"&&all[i-1]){all[i-1].focus();all[i-1].scrollIntoView({inline:"nearest",block:"nearest"})}});
+
+fetch("blocos.json").then(r=>r.json()).then(a=>{B=a.map(r=>({n:r[0],sub:r[1],nome:r[2],data:r[3],per:r[4],traj:r[5],conc:r[6],ini:r[7],fim:r[8],tags:r[9].length?r[9]:[NONE],zona:ZONA[r[1]]||"—"}));
+B.forEach(b=>(BY[b.data]=BY[b.data]||[]).push(b));DAYS=Object.keys(BY).sort();if(!location.hash){try{history.replaceState(null,"","#dia-"+st.day)}catch(e){}}show()})
+.catch(()=>{$("#list").innerHTML='<div class="empty"><b>Não foi possível carregar a lista de blocos</b>Recarregue a página para tentar de novo.</div>'});
+}
+</script>
+</body>
+</html>
